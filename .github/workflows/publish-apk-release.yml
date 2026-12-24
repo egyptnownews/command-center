@@ -33,4 +33,4 @@ jobs:
           - تحديث السيرة الذاتية والمحاور العشرة.
           - إرجاع مساعد الطلبات في لوحة المالك.
           NOTES
-          gh release create "${{ inputs.version }}" "$ASSET" --title "${{ inputs.version }}" --notes-file release-notes.md
+          gh release create "${{ inputs.version }}" "$ASSET" -R egyptnownews/command-center --title "${{ inputs.version }}" --notes-file release-notes.md
