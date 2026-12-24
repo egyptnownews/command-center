@@ -1,0 +1,36 @@
+name: Publish APK release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag, e.g. v1.12"
+        required: true
+        default: "v1.12"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from storage gateway
+        run: |
+          VER="${{ inputs.version }}"
+          VN="${VER#v}"
+          ASSET="msh-command-center-${VN}-release.apk"
+          curl -fsSL --retry 3 -o "$ASSET" "https://msh-storage-gateway.mohamed4saleh9.workers.dev/download/latest-apk"
+          ls -l "$ASSET"
+          echo "b470a8a5e68120ace2da9e2275cfb4b0212fed8fc6a99caa2f8e84fcf3138391  $ASSET" | sha256sum -c -
+          echo "ASSET=$ASSET" >> "$GITHUB_ENV"
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## ما الجديد في 1.12
+          - تحديث السيرة الذاتية والمحاور العشرة.
+          - إرجاع مساعد الطلبات في لوحة المالك.
+          NOTES
+          gh release create "${{ inputs.version }}" "$ASSET" --title "${{ inputs.version }}" --notes-file release-notes.md
