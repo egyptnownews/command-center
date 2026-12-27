@@ -22,7 +22,7 @@ jobs:
           ASSET="msh-command-center-${VN}-release.apk"
           curl -fsSL --retry 3 -o "$ASSET" "https://msh-storage-gateway.mohamed4saleh9.workers.dev/download/latest-apk"
           ls -l "$ASSET"
-          echo "7d583a9e53e73f1e85edfd57140812bf8a76cfae85b87d9a64e270c9d9de78bc  $ASSET" | sha256sum -c -
+          echo "2b33edbf2ba58e337b8df8d867af5b898d713dd482451c11fe35347934db2ca2  $ASSET" | sha256sum -c -
           echo "ASSET=$ASSET" >> "$GITHUB_ENV"
       - name: Create release
         env:
